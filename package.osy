@@ -11,13 +11,14 @@
 //   A customer, a requester or a visitor is never in the seat set unless the app says so.
 //
 // WHAT ELSE: `RecordSeats(id)` draws the seats on the Switchboard floor (a lamp per colleague, lit while they act, the
-// viewer left out); `MovedFirst(changes)` turns a concurrency refusal into the app's own sentence — "Ada changed Amount
+// viewer left out); `ConflictWords.MovedFirst(changes)` turns a concurrency refusal into the app's own sentence — "Ada changed Amount
 // 2 minutes ago" — from the facts `<Entity>.Changes(id)` hands over, field names only, never values.
 package Osysharp.Presence {
-  version "0.2.0";
-  minPlatform "0.14.0";
+  version "1.0.0";
+  minPlatform "0.28.1";
   summary     "who else is on a record, live — a presence topic addressed by any record's id, staff-only by the app's own rule, each seat stamped with who by the platform and carrying an activity (viewing, replying, assigning) but never content; a seats strip for the record's header; and the 'moved first' sentence that turns a concurrency refusal into who changed which fields and when.";
   model "model/**/*.osy";
+  layout "Osysharp.Presence" members;
   use Osysharp.Identity@0;
   // `Changes` — who moved a row, field names only — is the Observability capability's read.
   use Osysharp.Observability;

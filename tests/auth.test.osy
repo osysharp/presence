@@ -1,5 +1,6 @@
 // The test desk's door — both ways, and the unknown address failing exactly like a wrong code.
 
+using Osysharp.Presence;
 using CollaborationKitTests;
 
 [Test(Desk)]
@@ -14,4 +15,22 @@ void the_case_list_opens_and_lists_the_cases() {
   Ui.SignInAs(Person.Single(p => p.Email == "ada@desk.test"));
   Ui.Visit("/");
   Assert.Visible("C-1");
+}
+
+// ⭐ The kit's one seam, `CollaboratesOnRecords`: the app says who works on a record together, and the topic's door
+// is exactly that answer. Raj is staff, so the app's rule lets him in and he takes a seat; Cus is a customer, so it
+// keeps her out and the topic refuses her one.
+[Test(Desk)]
+void collaborates_on_records_lets_a_collaborator_in_and_keeps_another_out() {
+  Guid id = Guid.Empty;
+  runas (Raj) {
+    id = Case.Single(c => c.Reference == "C-1").Id;
+    Assert.True(CollaboratesOnRecords);
+    RecordPresence.For(id).Listen();
+    Assert.Equal(["Raj"], RecordPresence.For(id).Here.Select(s => s.Who!.DisplayName).ToList());
+  }
+  runas (Cus) {
+    Assert.False(CollaboratesOnRecords);
+    Assert.Denied(() => RecordPresence.For(id).Listen());
+  }
 }

@@ -29,7 +29,7 @@ void a_records_seats_are_staff_only_by_the_apps_rule() {
   runas (Cus) {
     Assert.Denied(() => RecordPresence.For(id).Listen());
     // Announcing decorates YOUR OWN seat, and a refused caller has none — so it puts nobody in the set.
-    SeatActivity(id, "viewing");
+    RecordSeat.Announce(id, "viewing");
   }
   // ⭐ THE COUNTERPART — staff are admitted, so the refusal above is the rule, not a topic that refuses everybody.
   runas (Ada) {
@@ -59,9 +59,9 @@ void a_seat_says_who_and_what_they_are_doing_and_who_is_stamped_by_the_platform(
     var adaSeat = here.Single(s => s.Activity == "replying");
     Assert.Equal("Ada", adaSeat.Who!.DisplayName);
     // Raj, reading the set, is told about Ada and not about himself.
-    var others = Colleagues(here, raj.Id);
+    var others = RecordSeat.Colleagues(here, raj.Id);
     Assert.Equal(1, others.Count);
-    Assert.Equal("Ada is replying", WhoIsHere(others));
+    Assert.Equal("Ada is replying", RecordSeat.WhoIsHere(others));
   }
 }
 
@@ -71,7 +71,7 @@ void a_seat_carries_an_activity_and_never_what_anybody_wrote() {
   var c = Case.Single(x => x.Reference == "C-1");
   runas (Ada) {
     RecordPresence.For(c.Id).Listen();
-    SeatActivity(c.Id, "writing a note");
+    RecordSeat.Announce(c.Id, "writing a note");
   }
   // The seat type has exactly two members — who and an activity word. A note's text has nowhere to ride.
   runas (Raj) {
@@ -83,5 +83,5 @@ void a_seat_carries_an_activity_and_never_what_anybody_wrote() {
 
 [Test]
 void one_line_for_a_list_row() {
-  Assert.Equal("", WhoIsHere(new List<RecordSeat>()));
+  Assert.Equal("", RecordSeat.WhoIsHere(new List<RecordSeat>()));
 }

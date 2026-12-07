@@ -65,4 +65,4 @@ void SomebodyElseSaves(Guid id, decimal amount) {
 }
 
 /// The sentence, made on the server: `Changes` reads the platform's trail, field names only.
-string WhoMovedIt(Guid id) { return MovedFirst(Case.Changes(id)); }
+string WhoMovedIt(Guid id) { return ConflictWords.MovedFirst(Case.Changes(id)); }

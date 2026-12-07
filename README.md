@@ -10,8 +10,8 @@ Who else is on a record **right now**, and the sentence that names whoever moved
   own rules, not through this topic.
 - **`RecordSeats(id)`** — the strip for a record's header: each colleague with a lamp, lit while they act and dark while
   they look. The viewer is left out. **`RecordSeatsLine(id)`** folds it into one line for a list row ("Raj is replying").
-- **`MovedFirst(changes)`** — a `[ConcurrencyCheck]` refusal, turned into "Ada changed Amount 2 minutes ago" from the
-  facts `<Entity>.Changes(id)` hands over (field names only, never values). **`TookFirst(who, at)`** says the same for an
+- **`ConflictWords.MovedFirst(changes)`** — a `[ConcurrencyCheck]` refusal, turned into "Ada changed Amount 2 minutes ago" from the
+  facts `<Entity>.Changes(id)` hands over (field names only, never values). **`ConflictWords.TookFirst(who, at)`** says the same for an
   ownership collision ("Ines took this 2 minutes ago").
 
 ## Use it
@@ -19,7 +19,7 @@ Who else is on a record **right now**, and the sentence that names whoever moved
 ```osy
 // app.osy
 use Osysharp.Identity@0;
-use Osysharp.Presence@0;
+use Osysharp.Presence@1;
 use Osysharp.Observability;   // `Changes` — who moved a row
 ```
 
@@ -51,13 +51,13 @@ component CaseEditor(Guid id) {
 }
 
 // `Changes` reads the platform's trail, so the sentence is made on the server.
-string WhoMovedIt(Guid id) { return MovedFirst(Case.Changes(id)); }
+string WhoMovedIt(Guid id) { return ConflictWords.MovedFirst(Case.Changes(id)); }
 ```
 
 Say what you are doing when it changes — a composer opening, an assign menu:
 
 ```osy
-SeatActivity(ticket.Id, "replying");
+RecordSeat.Announce(ticket.Id, "replying");
 ```
 
 ## What holds whatever the app grants
@@ -80,6 +80,7 @@ content), `conflicts.test.osy` (the refusal through the screen, the sentence fro
 Taken from this package's own tests, which compile and run on every release.
 
 ```osy
+using Osysharp.Presence;
 using CollaborationKitTests;
 
 [Test(Desk)]
@@ -101,12 +102,12 @@ using CollaborationKitTests;
 [Test]
 void the_sentence_names_who_which_fields_and_how_long_ago() {
   var now = new DateTime(2026, 10, 1, 12, 0, 0);
-  Assert.Equal("just now", Ago(now.AddSeconds(-10), now));
-  Assert.Equal("a minute ago", Ago(now.AddSeconds(-70), now));
-  Assert.Equal("12 minutes ago", Ago(now.AddMinutes(-12), now));
-  Assert.Equal("3 hours ago", Ago(now.AddHours(-3), now));
-  Assert.Equal("Ines took this 2 minutes ago", TookFirst("Ines", now.AddMinutes(-2), now: now));
-  Assert.Equal("Somebody took this just now", TookFirst("", now, now: now));
+  Assert.Equal("just now", ConflictWords.Ago(now.AddSeconds(-10), now));
+  Assert.Equal("a minute ago", ConflictWords.Ago(now.AddSeconds(-70), now));
+  Assert.Equal("12 minutes ago", ConflictWords.Ago(now.AddMinutes(-12), now));
+  Assert.Equal("3 hours ago", ConflictWords.Ago(now.AddHours(-3), now));
+  Assert.Equal("Ines took this 2 minutes ago", ConflictWords.TookFirst("Ines", now.AddMinutes(-2), now: now));
+  Assert.Equal("Somebody took this just now", ConflictWords.TookFirst("", now, now: now));
 }
 ```
 
@@ -125,7 +126,7 @@ void a_records_seats_are_staff_only_by_the_apps_rule() {
   runas (Cus) {
     Assert.Denied(() => RecordPresence.For(id).Listen());
     // Announcing decorates YOUR OWN seat, and a refused caller has none — so it puts nobody in the set.
-    SeatActivity(id, "viewing");
+    RecordSeat.Announce(id, "viewing");
   }
   // ⭐ THE COUNTERPART — staff are admitted, so the refusal above is the rule, not a topic that refuses everybody.
   runas (Ada) {

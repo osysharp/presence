@@ -1,0 +1,240 @@
+# restructure.plan — Osysharp.Presence
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 11 declarations: 6 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 5 stay.
+# names: 1 renamed, 0 need a name, 5 keep theirs.
+
+## dependents — 42 projects use the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/harbour                          app
+../../demo/chat-room                        app
+../../demo/concurrency                      app
+../../demo/ember                            app
+../../demo/settings-area                    app
+../agents-human-requests/tests              app
+../agents-management/tests                  app
+../assignments-allocations/tests            app
+../assignments-work-queues/tests            app
+../conversations                            package
+../conversations-machine-translation/tests  app
+../conversations-mail/tests                 app
+../conversations-sms/tests                  app
+../conversations/tests                      app
+../human-requests-processes/tests           app
+../human-requests/tests                     app
+../privacy-agents-human-requests/tests      app
+../privacy-agents/tests                     app
+../privacy-assignments/tests                app
+../privacy-class-bookings/tests             app
+../privacy-conversations/tests              app
+../privacy-guardianship/tests               app
+../privacy-human-requests/tests             app
+../privacy-incident-reports/tests           app
+../privacy-knowledge-base/tests             app
+../privacy-llm/tests                        app
+../privacy-mail-receiving/tests             app
+../privacy-memberships/tests                app
+../privacy-notifications/tests              app
+../privacy-offer-sales/tests                app
+../privacy-prepaid-credits/tests            app
+../privacy-qualifications/tests             app
+../privacy-satisfaction-surveys/tests       app
+../privacy-shift-scheduling/tests           app
+../privacy-sms/tests                        app
+../privacy-user-accounts/tests              app
+../privacy-work-repositories/tests          app
+../privacy/tests                            app
+../work-queues                              package
+../work-queues-notifications/tests          app
+../work-queues-reports/tests                app
+../work-queues/tests                        app
+
+## docs — 14 pages read, 50 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/agent/assignment-requests.md
+../../Docs/reference/agent/guide-approvals.md
+../../Docs/reference/agent/guide-work-end-to-end.md
+../../Docs/reference/agent/human-requests.md
+../../Docs/reference/agent/management.md
+../../Docs/reference/agent/requests.md
+../../Docs/reference/realtime/collaboration-kit.md
+../../Docs/reference/security/inbox-kit.md
+../../Docs/reference/ui/inbox-kit.md
+../../Docs/reference/workflow/inbox-kit.md
+../../Docs/reference/workflow/inbox-notifications-kit.md
+../../Docs/reference/workflow/lifecycle-from-a-kit.md
+../../Docs/reference/workflow/process-requests.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/assignment-requests.md:38
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/human-requests.md:42
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/human-requests.md:48
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/human-requests.md:64
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/human-requests.md:69
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/human-requests.md:74
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/management.md:29
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/management.md:41
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/management.md:43
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/management.md:55
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/management.md:62
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/requests.md:46
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/requests.md:49
+# left untouched, does not parse as Osy#: ../../Docs/reference/agent/requests.md:58
+# left untouched, does not parse as Osy#: ../../Docs/reference/realtime/collaboration-kit.md:37
+# left untouched, does not parse as Osy#: ../../Docs/reference/realtime/collaboration-kit.md:43
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/inbox-kit.md:43
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/inbox-kit.md:183
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:65
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:72
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:79
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:86
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:89
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-kit.md:92
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/inbox-notifications-kit.md:39
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/process-requests.md:24
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/process-requests.md:27
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/process-requests.md:48
+# left untouched, does not parse as Osy#: ../../Docs/reference/workflow/process-requests.md:54
+# left untouched, does not parse as Osy#: README.md:20
+
+## prose that may name a moved declaration — bare words, not rewritten: read each, and rewrite the ones that mean it
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:11: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:12: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:14: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:16: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:18: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:20: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:22: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:24: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:31: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:32: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:34: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:36: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:38: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:40: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:42: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:44: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:46: WhoIsHere
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:7: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:8: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Collaboration.osy:9: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:12: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:14: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:16: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:1756: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:18: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:20: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:2150: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:22: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:7: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:8: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Inbox.osy:9: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:32: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:33: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:35: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:37: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:39: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:41: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:43: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.People.osy:56: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Ui.osy:50: Ago
+# ../../Apps/harbour/locales/ar.Osysharp.Ui.osy:54: Ago
+# ../../Apps/harbour/locales/ar.osy:1213: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:11: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:12: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:14: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:16: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:18: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:20: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:22: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:24: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:31: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:32: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:34: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:36: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:38: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:40: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:42: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:44: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:46: WhoIsHere
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:7: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:8: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Collaboration.osy:9: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:12: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:14: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:16: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:1756: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:18: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:20: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:2150: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:22: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:7: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:8: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Inbox.osy:9: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:32: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:33: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:35: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:37: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:39: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:41: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:43: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.People.osy:56: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Ui.osy:44: Ago
+# ../../Apps/harbour/locales/sv.Osysharp.Ui.osy:48: Ago
+# ../../Apps/harbour/locales/sv.osy:1213: Ago
+# ../../Apps/harbour/model/tickets/composer.osy:87: Colleagues
+# ../../Docs/reference/realtime/collaboration-kit.md:12: MovedFirst
+# ../../Docs/reference/realtime/collaboration-kit.md:12: TookFirst
+# ../../Docs/reference/realtime/collaboration-kit.md:13: Colleagues
+# ../../Docs/reference/realtime/collaboration-kit.md:13: SeatActivity
+# ../../Docs/reference/realtime/collaboration-kit.md:13: WhoIsHere
+# model/Conflicts.osy:12: MovedFirst
+
+## homes — name, kind, home, as; why; how many references name it
+Ago                     function  -> ConflictWords       static              # pinned · 6 references in 2 files
+Colleagues              function  -> RecordSeat          static              # pinned · 6 references in 4 files
+MovedFirst              function  -> ConflictWords       static              # pinned · 5 references in 3 files
+SeatActivity            function  -> RecordSeat          static              # pinned · 6 references in 4 files
+TookFirst               function  -> ConflictWords       static              # pinned · 3 references in 2 files
+WhoIsHere               function  -> RecordSeat          static              # pinned · 6 references in 4 files
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+CollaboratesOnRecords   policy    -> model/CollaboratesOnRecords.osy # from model/Presence.osy
+RecordSeat              class     -> model/RecordSeat.osy    # from model/Presence.osy
+
+## stays
+CollaboratesOnRecords   policy    # a virtual or supplied policy is answered by its top-level name; it stays (design §2.3)
+ConflictWords           class     # a class with behaviour stays its own type
+RecordSeat              class     # a class the plan gives members stays its own type
+RecordSeats             component # a type of its own
+RecordSeatsLine         component # a type of its own
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads, a caller passes null or it is [JudgedFor] a parameter, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+pin Ago -> ConflictWords
+pin Colleagues -> RecordSeat
+pin MovedFirst -> ConflictWords
+pin SeatActivity -> RecordSeat
+pin TookFirst -> ConflictWords
+pin WhoIsHere -> RecordSeat
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+Ago                     ConflictWords.Ago           ConflictWords.Ago
+Colleagues              RecordSeat.Colleagues       RecordSeat.Colleagues
+MovedFirst              ConflictWords.MovedFirst    ConflictWords.MovedFirst
+SeatActivity            RecordSeat.SeatActivity     RecordSeat.Announce         # needs a name: the name of a field of its home (`Activity`); yours
+TookFirst               ConflictWords.TookFirst     ConflictWords.TookFirst
+WhoIsHere               RecordSeat.WhoIsHere        RecordSeat.WhoIsHere

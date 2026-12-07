@@ -9,18 +9,18 @@ using CollaborationKitTests;
 [Test]
 void the_sentence_names_who_which_fields_and_how_long_ago() {
   var now = new DateTime(2026, 10, 1, 12, 0, 0);
-  Assert.Equal("just now", Ago(now.AddSeconds(-10), now));
-  Assert.Equal("a minute ago", Ago(now.AddSeconds(-70), now));
-  Assert.Equal("12 minutes ago", Ago(now.AddMinutes(-12), now));
-  Assert.Equal("3 hours ago", Ago(now.AddHours(-3), now));
-  Assert.Equal("Ines took this 2 minutes ago", TookFirst("Ines", now.AddMinutes(-2), now: now));
-  Assert.Equal("Somebody took this just now", TookFirst("", now, now: now));
+  Assert.Equal("just now", ConflictWords.Ago(now.AddSeconds(-10), now));
+  Assert.Equal("a minute ago", ConflictWords.Ago(now.AddSeconds(-70), now));
+  Assert.Equal("12 minutes ago", ConflictWords.Ago(now.AddMinutes(-12), now));
+  Assert.Equal("3 hours ago", ConflictWords.Ago(now.AddHours(-3), now));
+  Assert.Equal("Ines took this 2 minutes ago", ConflictWords.TookFirst("Ines", now.AddMinutes(-2), now: now));
+  Assert.Equal("Somebody took this just now", ConflictWords.TookFirst("", now, now: now));
 }
 
 [Test]
 void with_no_change_to_name_it_says_so_in_the_apps_words() {
-  Assert.Equal("Somebody changed this while you had it open", MovedFirst(new List<EntityChange>()));
-  Assert.Equal("Refreshed under you", MovedFirst(new List<EntityChange>(), "Refreshed under you"));
+  Assert.Equal("Somebody changed this while you had it open", ConflictWords.MovedFirst(new List<EntityChange>()));
+  Assert.Equal("Refreshed under you", ConflictWords.MovedFirst(new List<EntityChange>(), "Refreshed under you"));
 }
 
 [Test(Desk)]
@@ -52,10 +52,10 @@ void the_sentence_names_who_changed_the_record_from_the_trail() {
   Ui.Click("Add one");                       // a real commit through a real request — so it IS on the trail
   Assert.Visible("Saved.");
   // The facts `Changes` hands over, read the way the page's catch reads them.
-  runas (Raj) { Assert.Equal("Ada changed Amount just now", MovedFirst(Case.Changes(id))); }
+  runas (Raj) { Assert.Equal("Ada changed Amount just now", ConflictWords.MovedFirst(Case.Changes(id))); }
 }
 
 // ⚠ A TWO-PERSON SEATS SCREEN TEST IS NOT STAGED HERE. One driver is one browser, and a seat taken in the test body
 //   (`runas (Raj) { RecordPresence.For(id).Listen(); }`) lives in the in-process testbed, which forwards PUBLISHES to the
 //   browser's socket but not presence — so the page could never see Raj. The seat logic the strip draws from
-//   (`Colleagues`, `WhoIsHere`) is proven in presence.test.osy.
+//   (`RecordSeat.Colleagues`, `RecordSeat.WhoIsHere`) is proven in presence.test.osy.

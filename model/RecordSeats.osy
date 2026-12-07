@@ -13,7 +13,7 @@ public component RecordSeats(Guid recordId, string activity = "viewing") {
 
   render {
     Row(gap: 3, align: Align.Center, label: "Who else is here") {
-      foreach (var seat in Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)) {
+      foreach (var seat in RecordSeat.Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)) {
         Row(gap: 1, align: Align.Center) {
           Lamp(live: seat.Activity != "" && seat.Activity != "viewing");
           Text(seat.Activity != "" && seat.Activity != "viewing" ? $"{seat.Who!.DisplayName} — {seat.Activity}" : seat.Who!.DisplayName,
@@ -30,10 +30,10 @@ public component RecordSeats(Guid recordId, string activity = "viewing") {
 public component RecordSeatsLine(Guid recordId) {
   live var here = RecordPresence.For(recordId).Here;
   render {
-    if (WhoIsHere(Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)) != "") {
+    if (RecordSeat.WhoIsHere(RecordSeat.Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)) != "") {
       Row(gap: 1, align: Align.Center) {
         Lamp(live: true);
-        Text(WhoIsHere(Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)), color: Colors.TextMuted, fontSize: FontSize.Caption);
+        Text(RecordSeat.WhoIsHere(RecordSeat.Colleagues(here, Session.CurrentUser?.Id ?? Guid.Empty)), color: Colors.TextMuted, fontSize: FontSize.Caption);
       }
     }
   }

@@ -1,0 +1,8 @@
+# restructure.map — written by `osy restructure --apply`: old key -> new key, one line per moved declaration.
+# Read by the deploy and by repository checks that key by name. Keep it until the deployed move has passed them.
+Osysharp.Presence.Ago -> Osysharp.Presence.ConflictWords.Ago
+Osysharp.Presence.Colleagues -> Osysharp.Presence.RecordSeat.Colleagues
+Osysharp.Presence.MovedFirst -> Osysharp.Presence.ConflictWords.MovedFirst
+Osysharp.Presence.SeatActivity -> Osysharp.Presence.RecordSeat.Announce
+Osysharp.Presence.TookFirst -> Osysharp.Presence.ConflictWords.TookFirst
+Osysharp.Presence.WhoIsHere -> Osysharp.Presence.RecordSeat.WhoIsHere
